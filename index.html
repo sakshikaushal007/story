@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Castle of Blue Spires</title>
+    <meta name="description" content="A whimsical, cinematic fairytale website for the fantasy story 'The Castle of Blue Spires'.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        royal: '#2B579A', /* Deep blue from banners */
+                        lavender: '#E0BBE4', /* Soft purple */
+                        softpink: '#FFB7B2', /* Fairy pink */
+                        moongold: '#D4AF37', /* Ornamental gold */
+                        cream: '#FFF9F2',
+                        darktext: '#2C3E50',
+                        deepmagic: '#3A2A85',
+                    },
+                    fontFamily: {
+                        heading: ['Cinzel', 'serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gradient-to-br from-[#E2F0F9] via-[#FDF6E3] to-[#FAD4E6] text-darktext font-body overflow-x-hidden selection:bg-royal selection:text-white cursor-none min-h-screen">
+
+    <!-- Custom Cursor -->
+    <div id="cursor" class="fixed w-6 h-6 rounded-full border-2 border-moongold pointer-events-none z-[100] transform -translate-x-1/2 -translate-y-1/2 transition-transform duration-100 ease-out shadow-[0_0_10px_rgba(212,175,55,0.5)]"></div>
+    <div id="cursor-dot" class="fixed w-2 h-2 rounded-full bg-moongold pointer-events-none z-[100] transform -translate-x-1/2 -translate-y-1/2 shadow-[0_0_8px_#D4AF37]"></div>
+
+    <!-- Magical Particles Container -->
+    <div id="particles-container" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-4 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto flex justify-between items-center bg-white/40 backdrop-blur-md border border-white/60 rounded-full px-8 py-3 shadow-[0_4px_30px_rgba(43,87,154,0.1)]">
+            <a href="#" class="font-heading font-bold text-xl tracking-wider text-royal flex items-center gap-2">
+                <i data-lucide="castle" class="w-6 h-6 text-moongold"></i>
+                Everwyn
+            </a>
+            <div class="hidden md:flex gap-8 items-center text-sm uppercase tracking-widest font-medium text-darktext">
+                <a href="#characters" class="hover:text-royal transition-colors duration-300">Characters</a>
+                <a href="#story" class="hover:text-royal transition-colors duration-300">The Story</a>
+                <a href="#map" class="hover:text-royal transition-colors duration-300">Kingdom</a>
+                <a href="#gallery" class="hover:text-royal transition-colors duration-300">Gallery</a>
+            </div>
+            <button id="music-toggle" class="p-2 rounded-full bg-white/60 hover:bg-white transition-all border border-royal/20 group">
+                <i data-lucide="music" class="w-5 h-5 text-royal group-hover:scale-110 transition-transform"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Parallax Backgrounds -->
+        <div class="absolute inset-0 z-0 bg-[url('./COVERPAGE.jpeg')] bg-cover bg-center parallax-bg opacity-90"></div>
+        <!-- Soft gradient overlay to ensure text readability without darkening too much -->
+        <div class="absolute inset-0 z-0 bg-gradient-to-t from-[#FDF6E3] via-transparent to-transparent opacity-80"></div>
+        <div class="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/30 via-transparent to-transparent"></div>
+        
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto mt-20">
+            <h2 class="text-royal font-bold tracking-[0.2em] uppercase mb-4 opacity-0 hero-elem filter drop-shadow-[0_2px_4px_rgba(255,255,255,0.9)]">A Tale of Courage, Kindness and the Magic of Everwyn</h2>
+            <h1 class="font-heading text-5xl md:text-7xl lg:text-8xl font-bold mb-8 opacity-0 hero-elem flex flex-col items-center leading-none">
+                <span class="text-moongold text-4xl md:text-5xl mb-[-5px] filter drop-shadow-[0_2px_4px_rgba(255,255,255,0.8)] drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]">The</span>
+                <span class="text-transparent bg-clip-text bg-gradient-to-b from-[#F9E2A0] to-[#D4AF37] filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] drop-shadow-[0_0_20px_rgba(255,255,255,0.8)] tracking-wide">CASTLE</span>
+                <span class="text-moongold text-3xl md:text-4xl my-2 font-serif italic filter drop-shadow-[0_2px_4px_rgba(255,255,255,0.8)] drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]">of</span>
+                <span class="text-transparent bg-clip-text bg-gradient-to-b from-[#4A47A3] to-[#2B579A] filter drop-shadow-[0_0_15px_rgba(255,255,255,0.8)] drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] tracking-wide text-7xl md:text-9xl lg:text-[10rem]">BLUE SPIRES</span>
+            </h1>
+            <button id="hero-cta" class="opacity-0 hero-elem group relative px-8 py-4 bg-white/80 backdrop-blur-md overflow-hidden rounded-full font-heading font-bold tracking-wider text-royal border-2 border-moongold hover:border-royal hover:text-white transition-all duration-500 shadow-[0_4px_15px_rgba(43,87,154,0.3)] mt-8">
+                <div class="absolute inset-0 bg-gradient-to-r from-royal to-deepmagic translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out z-0"></div>
+                <span class="relative z-10 flex items-center gap-3">
+                    Begin the Adventure
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </span>
+            </button>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce opacity-80">
+            <i data-lucide="chevron-down" class="w-10 h-10 text-royal drop-shadow-[0_2px_4px_rgba(255,255,255,0.8)]"></i>
+        </div>
+    </section>
+
+    <!-- Characters Section -->
+    <section id="characters" class="relative py-32 px-6">
+        <!-- Floating Clouds background element -->
+        <div class="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/clouds.png')] opacity-30 pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16 flex items-center justify-center gap-6">
+                <div class="h-1 w-24 bg-gradient-to-r from-transparent to-moongold"></div>
+                <h2 class="font-heading text-4xl md:text-5xl text-royal uppercase tracking-widest drop-shadow-[0_2px_2px_rgba(255,255,255,0.8)]">Characters <i data-lucide="shield" class="inline w-10 h-10 mx-2 text-royal fill-royal stroke-moongold stroke-2"></i> of Everwyn</h2>
+                <div class="h-1 w-24 bg-gradient-to-l from-transparent to-moongold"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Sir Rowon -->
+                <div class="character-card relative group cursor-pointer opacity-0 transform md:translate-y-0">
+                    <!-- Image -->
+                    <div class="h-[550px] border-[3px] border-[#E8DCC4] overflow-hidden relative shadow-xl bg-[#1A1A2E]">
+                        <img src="./rowon.jpg.jpeg" alt="Sir Rowon" class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <!-- Banner -->
+                    <div class="relative z-20 -mt-6 mx-4">
+                        <div class="bg-gradient-to-r from-[#1A365D] via-royal to-[#1A365D] border-2 border-moongold py-3 text-center shadow-[0_4px_10px_rgba(0,0,0,0.5)]">
+                            <h3 class="font-heading text-2xl text-moongold tracking-widest uppercase filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">Sir Rowon</h3>
+                        </div>
+                    </div>
+                    <!-- Description -->
+                    <div class="bg-[#FFFBF2] border-[3px] border-t-0 border-[#E8DCC4] p-6 pt-10 -mt-6 text-center shadow-2xl relative z-10 min-h-[180px]">
+                        <p class="text-darktext text-[15px] leading-relaxed font-serif">
+                            The elder knight, brave and honorable. He leads with courage and protects others with a noble heart. His strength is matched by his kindness and deep love for Everwyn.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sir Elias -->
+                <div class="character-card relative group cursor-pointer opacity-0 transform md:translate-y-0">
+                    <!-- Image -->
+                    <div class="h-[550px] border-[3px] border-[#E8DCC4] overflow-hidden relative shadow-xl">
+                        <img src="./elias.jpg.jpeg" alt="Sir Elias" class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <!-- Banner -->
+                    <div class="relative z-20 -mt-6 mx-4">
+                        <div class="bg-gradient-to-r from-[#1A365D] via-royal to-[#1A365D] border-2 border-moongold py-3 text-center shadow-[0_4px_10px_rgba(0,0,0,0.5)]">
+                            <h3 class="font-heading text-2xl text-moongold tracking-widest uppercase filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">Sir Elias</h3>
+                        </div>
+                    </div>
+                    <!-- Description -->
+                    <div class="bg-[#FFFBF2] border-[3px] border-t-0 border-[#E8DCC4] p-6 pt-10 -mt-6 text-center shadow-2xl relative z-10 min-h-[180px]">
+                        <p class="text-darktext text-[15px] leading-relaxed font-serif">
+                            The younger knight, wise and gentle. He understands the language of nature and believes in kindness over strength. With a pure heart, he brings light even to the darkest places.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Princess Elira -->
+                <div class="character-card relative group cursor-pointer opacity-0 transform md:translate-y-0">
+                    <!-- Image -->
+                    <div class="h-[550px] border-[3px] border-[#E8DCC4] overflow-hidden relative shadow-xl">
+                        <img src="./elira.jpg.jpeg" alt="Princess Elira" class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <!-- Banner -->
+                    <div class="relative z-20 -mt-6 mx-4">
+                        <div class="bg-gradient-to-r from-[#1A365D] via-royal to-[#1A365D] border-2 border-moongold py-3 text-center shadow-[0_4px_10px_rgba(0,0,0,0.5)]">
+                            <h3 class="font-heading text-2xl text-moongold tracking-widest uppercase filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">Princess Elira</h3>
+                        </div>
+                    </div>
+                    <!-- Description -->
+                    <div class="bg-[#FFFBF2] border-[3px] border-t-0 border-[#E8DCC4] p-6 pt-10 -mt-6 text-center shadow-2xl relative z-10 min-h-[180px]">
+                        <p class="text-darktext text-[15px] leading-relaxed font-serif">
+                            The kind and graceful ruler of Everwyn. Guardian of the Heart Crystal and protector of all living things. Her wisdom and hope guide the kingdom and inspire everyone with light.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section id="story" class="relative py-32 px-6">
+        <div class="max-w-6xl mx-auto">
+            <!-- Parchment-like card -->
+            <div class="relative rounded-[3rem] p-8 md:p-16 lg:p-20 border-4 border-[#E8DCC4] bg-[#FFFBF2] shadow-[0_20px_50px_rgba(0,0,0,0.05)] overflow-hidden story-card opacity-0">
+                
+                <!-- Ornamental Corners (Gold) -->
+                <div class="absolute top-6 left-6 text-moongold"><i data-lucide="flower-2" class="w-10 h-10"></i></div>
+                <div class="absolute top-6 right-6 text-moongold"><i data-lucide="flower-2" class="w-10 h-10"></i></div>
+                <div class="absolute bottom-6 left-6 text-moongold"><i data-lucide="flower-2" class="w-10 h-10"></i></div>
+                <div class="absolute bottom-6 right-6 text-moongold"><i data-lucide="flower-2" class="w-10 h-10"></i></div>
+                
+                <div class="relative z-10 text-center mb-16">
+                    <div class="flex items-center justify-center gap-4 mb-6">
+                        <div class="h-[2px] w-16 bg-moongold"></div>
+                        <span class="uppercase tracking-widest text-sm font-bold text-royal">A Fairy Tale Adventure</span>
+                        <div class="h-[2px] w-16 bg-moongold"></div>
+                    </div>
+                    <h2 class="font-heading text-5xl md:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-royal to-deepmagic filter drop-shadow-sm mb-12">The Castle of Blue Spires</h2>
+                    
+                    <!-- Video Narration -->
+                    <div class="max-w-4xl mx-auto rounded-3xl overflow-hidden border-4 border-white shadow-2xl relative group mb-16">
+                        <video id="story-narration" class="w-full aspect-video object-cover" poster="./COVERPAGE.jpeg">
+                            <source src="narration.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div id="video-overlay" class="absolute inset-0 bg-black/40 flex items-center justify-center cursor-pointer group-hover:bg-black/30 transition-all">
+                            <div class="w-20 h-20 rounded-full bg-white/20 backdrop-blur-md border-2 border-white/50 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i data-lucide="play" class="w-8 h-8 text-white fill-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative z-10 text-darktext text-[1.1rem] leading-[2.2] font-serif columns-1 lg:columns-2 gap-16 text-justify pb-8">
+                    <p class="first-letter:text-6xl first-letter:font-heading first-letter:text-moongold first-letter:float-left first-letter:mr-4 first-letter:mt-2 mb-6">In the magical kingdom of Everwyn stood the Castle of Blue Spires, a shining castle built high above waterfalls, rivers, and green hills. The castle was known across the land for its beauty and peace. Tiny fairies danced through the skies, spreading golden light over the kingdom.</p>
+                    <p class="mb-6">Princess Elira ruled Everwyn with kindness and wisdom. She wore a silver-blue gown that sparkled like the morning sky, and around her neck rested the Heart Crystal — a magical gem that protected the kingdom from darkness. The people loved her because she cared for every living thing, from the tallest trees to the smallest birds.</p>
+                    <p class="mb-6">Guarding the kingdom was Sir Rowan, the elder knight. He was brave, strong, and fearless in battle. Riding his great white horse, Rowan protected the castle walls and the villages beyond them. Though many saw him as serious and powerful, deep inside he carried a loyal and caring heart.</p>
+                    <p class="mb-6">Beside him rode Sir Elias, the younger knight. Elias was gentle and thoughtful. Unlike Rowan, he believed that kindness could solve problems better than swords. He understood the language of nature and often spent time in the forests listening to the winds and rivers.</p>
+                    <p class="mb-6">One peaceful evening, dark clouds suddenly covered the skies above Everwyn. The Heart Crystal began to lose its light. Without its magic, the kingdom’s rivers would dry, flowers would fade, and darkness would spread across the land.</p>
+                    <p class="mb-6">An old fairy appeared before the three heroes.</p>
+                    <p class="mb-6 font-medium italic text-royal">“The Shadow King has awakened,” she warned softly. “He seeks the Heart Crystal to cover Everwyn in eternal darkness.”</p>
+                    <p class="mb-6">Princess Elira knew they had little time. Together, she, Rowan, and Elias began a journey through enchanted forests, icy mountains, and hidden caves to protect the crystal.</p>
+                    <p class="mb-6">During the journey, Sir Rowan wanted to fight every danger with strength. Sir Elias believed there was another way. The two knights often argued, but Princess Elira reminded them that courage and kindness were both important.</p>
+                    <p class="mb-6">One night, deep inside the Forest of Whispering Lights, shadow creatures surrounded them. Rowan drew his sword at once, but Elias stepped forward calmly. He spoke gently to the frightened spirits, learning they had once been protectors of the forest before darkness cursed them.</p>
+                    <p class="mb-6">Instead of fighting, Elias used the light of hope within the Heart Crystal to free them from the curse. The spirits disappeared peacefully, and Rowan finally understood that true strength did not only come from battle.</p>
+                    <p class="mb-6">At last, the heroes reached the Dark Tower where the Shadow King waited. A terrible storm surrounded the tower, and dark magic filled the sky.</p>
+                    <p class="mb-6">The Shadow King demanded the Heart Crystal.</p>
+                    <p class="mb-6">Rowan stood firmly with his sword raised.</p>
+                    <p class="mb-6">Elira held the crystal close.</p>
+                    <p class="mb-6">But Elias stepped forward and said, <span class="font-medium italic text-royal">“Darkness grows when hearts are filled with fear and anger.”</span></p>
+                    <p class="mb-6">The Shadow King laughed, but Princess Elira lifted the crystal high into the sky. Its bright blue light spread across the kingdom. Rowan protected his friends from the storm while Elias spoke words of peace that weakened the darkness.</p>
+                    <p class="mb-6">Together, the three combined their strengths:</p>
+                    
+                    <div class="my-8 py-6 border-y-2 border-moongold/30 text-center bg-royal/5 rounded-xl break-inside-avoid">
+                        <p class="font-heading text-xl text-royal font-bold mb-2 tracking-wide">Rowan’s courage</p>
+                        <p class="font-heading text-xl text-royal font-bold mb-2 tracking-wide">Elias’s kindness</p>
+                        <p class="font-heading text-xl text-royal font-bold tracking-wide">Elira’s wisdom</p>
+                    </div>
+
+                    <p class="mb-6">The Heart Crystal shined brighter than ever before, breaking the Shadow King’s power completely. The storm vanished, and golden sunlight returned to Everwyn.</p>
+                    <p class="mb-6">The people celebrated throughout the kingdom. Fairies filled the skies with sparkling light, rivers flowed once more, and flowers bloomed across the hills.</p>
+                    <p class="mb-0 font-medium text-royal">From that day on, the story of Princess Elira, Sir Rowan, and Sir Elias became a legend told for generations — a tale proving that courage, kindness, and wisdom together are stronger than darkness.</p>
+                </div>
+                
+                <!-- Decorative bottom divider -->
+                <div class="flex justify-center mt-8">
+                    <i data-lucide="crown" class="w-8 h-8 text-moongold opacity-80"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map/Kingdom Section -->
+    <section id="map" class="relative py-32 px-6 bg-white/30 backdrop-blur-sm border-y border-white/50">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="font-heading text-5xl mb-16 text-royal">Realms of Magic</h2>
+            <div class="relative w-full aspect-video rounded-[3rem] overflow-hidden border-8 border-white shadow-[0_20px_50px_rgba(43,87,154,0.15)] map-container opacity-0">
+                <img src="./WhatsApp Image 2026-05-02 at 5.10.20 PM.jpeg" alt="Fantasy Map" class="w-full h-full object-cover opacity-100">
+                <div class="absolute inset-0 bg-gradient-to-br from-softpink/20 to-sky/20 mix-blend-overlay"></div>
+                
+                <!-- Map Points -->
+                <div class="absolute top-[30%] left-[40%] group cursor-pointer">
+                    <div class="w-6 h-6 rounded-full bg-moongold animate-ping absolute"></div>
+                    <div class="w-6 h-6 rounded-full bg-moongold relative z-10 shadow-[0_0_20px_#D4AF37] border-2 border-white"></div>
+                    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur-md border border-moongold/30 p-2 rounded-2xl text-royal font-bold shadow-2xl opacity-0 group-hover:opacity-100 transition-all duration-500 transform group-hover:-translate-y-4 z-20 w-48 pointer-events-none">
+                        <img src="./map.jpeg" class="w-full h-28 object-cover rounded-xl mb-2 border border-moongold/20">
+                        <div class="text-center px-2 pb-1 text-xs uppercase tracking-[0.15em] font-heading">The Royal Castle</div>
+                    </div>
+                </div>
+                <div class="absolute top-[60%] left-[20%] group cursor-pointer">
+                    <div class="w-5 h-5 rounded-full bg-softpink animate-ping absolute" style="animation-delay: 1s"></div>
+                    <div class="w-5 h-5 rounded-full bg-softpink relative z-10 shadow-[0_0_15px_#FFB7B2] border-2 border-white"></div>
+                    <div class="absolute top-8 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur-md border border-softpink/30 px-6 py-3 rounded-xl text-royal font-bold shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-20">Rainbow Falls</div>
+                </div>
+                <div class="absolute top-[45%] left-[70%] group cursor-pointer">
+                    <div class="w-5 h-5 rounded-full bg-royal animate-ping absolute" style="animation-delay: 0.5s"></div>
+                    <div class="w-5 h-5 rounded-full bg-royal relative z-10 shadow-[0_0_15px_#2B579A] border-2 border-white"></div>
+                    <div class="absolute top-8 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur-md border border-royal/30 px-6 py-3 rounded-xl text-royal font-bold shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-20">Whispering Woods</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="relative py-32 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-heading text-5xl mb-16 text-center text-royal">Gallery of Legends</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="gallery-item opacity-0 transform translate-y-10 group cursor-pointer relative rounded-2xl overflow-hidden border-4 border-white shadow-lg">
+                    <img src="./map.jpeg" alt="The Castle Approach" class="w-full h-[400px] object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-royal/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                        <p class="text-white font-heading text-lg">The Castle Approach</p>
+                    </div>
+                </div>
+                <div class="gallery-item opacity-0 transform translate-y-10 group cursor-pointer relative rounded-2xl overflow-hidden border-4 border-white shadow-lg">
+                    <img src="./COVERPAGE.jpeg" alt="Everwyn Landscape" class="w-full h-[400px] object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-royal/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                        <p class="text-white font-heading text-lg">Everwyn Landscape</p>
+                    </div>
+                </div>
+                <div class="gallery-item opacity-0 transform translate-y-10 group cursor-pointer relative rounded-2xl overflow-hidden border-4 border-white shadow-lg">
+                    <img src="./characters.jpeg" alt="Heroes of the Realm" class="w-full h-[400px] object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-royal/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                        <p class="text-white font-heading text-lg">Heroes of the Realm</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative py-16 px-6 bg-[#FFFBF2] border-t-4 border-[#E8DCC4]">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white border-4 border-[#E8DCC4] p-4 rounded-full">
+            <i data-lucide="flower-2" class="w-8 h-8 text-moongold"></i>
+        </div>
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 pt-8">
+            <div class="font-heading text-3xl text-royal flex items-center gap-3 font-bold">
+                <i data-lucide="castle" class="w-8 h-8 text-moongold"></i>
+                Everwyn
+            </div>
+            <p class="text-darktext/60 text-sm font-medium">© The Castle of Blue Spires. A Magical Journey.</p>
+            <div class="flex flex-col items-center md:items-end gap-2">
+                <a href="https://suno.com/s/5AahtO7FLAi3FYJO" target="_blank" class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-royal/60 hover:text-royal transition-colors group">
+                    <i data-lucide="music-2" class="w-4 h-4 group-hover:animate-bounce"></i>
+                    Original Score on Suno
+                </a>
+                <div class="flex gap-4">
+                <a href="#" class="w-12 h-12 rounded-full border-2 border-royal/20 flex items-center justify-center text-royal bg-white shadow-sm hover:bg-royal hover:text-white transition-all hover:shadow-md hover:-translate-y-1">
+                    <i data-lucide="twitter" class="w-5 h-5"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full border-2 border-royal/20 flex items-center justify-center text-royal bg-white shadow-sm hover:bg-royal hover:text-white transition-all hover:shadow-md hover:-translate-y-1">
+                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Background Music -->
+    <audio id="bg-music" src="./Blue%20Spires%20Overture.mp3" loop preload="auto"></audio>
+
+    <!-- GSAP & Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

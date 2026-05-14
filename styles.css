@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hide default cursor to use custom magical cursor */
+* {
+    cursor: none !important;
+}
+
+/* Custom Scrollbar for Light Theme */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #FFF9F2; /* Cream background */
+}
+
+::-webkit-scrollbar-thumb {
+    background: #D4AF37; /* Gold */
+    border-radius: 5px;
+    border: 2px solid #FFF9F2;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #2B579A; /* Royal Blue */
+}
+
+/* Floating Animation for Particles (Light Theme) */
+@keyframes float {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-100vh) translateX(30px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.particle {
+    position: absolute;
+    bottom: -10px;
+    background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(212,175,55,0.4) 50%, transparent 100%);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: float linear infinite;
+}
+
+/* Star Twinkle / Fairy Dust */
+@keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 0.8; transform: scale(1.5); }
+}
+
+.star {
+    position: absolute;
+    background-color: #FFF9F2;
+    box-shadow: 0 0 5px 2px rgba(255,183,178,0.5); /* Soft pink glow */
+    border-radius: 50%;
+    animation: twinkle ease-in-out infinite;
+}
+
+/* Glassmorphism utilities */
+.glass {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
